@@ -1,7 +1,7 @@
 
 :root {
-  --primary: #14B8A6;
-  --primary-dark: #0D9488;
+  --primary: #ee5500;
+  --primary-dark: #ee5500;
   --sidebar: #0B1220;
   --background: #111827;
   --card: #1E293B;
@@ -278,7 +278,7 @@ button {
 
 .grid-two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
