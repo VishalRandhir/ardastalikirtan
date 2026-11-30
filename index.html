@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b3d">
+  <title>Foundation Fund Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">ॐ</div>
+      <h1>Foundation Fund Manager</h1>
+      <p>Donation & Kirtan Accounting System</p>
+
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input id="email" type="email" required>
+
+        <label>Password</label>
+        <input id="password" type="password" required>
+
+        <button class="btn primary full">Login</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="logo small">ॐ</span>
+        <div>
+          <strong>Foundation</strong>
+          <small>Fund Manager</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-link" data-page="donations">＋ Donations</button>
+        <button class="nav-link" data-page="expenses">− Expenses</button>
+        <button class="nav-link" data-page="kirtans">♫ Kirtan Events</button>
+        <button class="nav-link" data-page="donors">♙ Donors</button>
+        <button class="nav-link" data-page="reports">▤ Reports</button>
+      </nav>
+
+      <button id="logoutBtn" class="logout">↪ Sign Out</button>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <small>Foundation Financial Management</small>
+        </div>
+        <button id="refreshBtn" class="btn light">↻ Refresh</button>
+      </header>
+
+      <div class="content">
+
+        <section id="dashboard" class="page active-page">
+          <div class="welcome">
+            <div>
+              <h2>Namaste 🙏</h2>
+              <p>Welcome to your foundation's fund dashboard.</p>
+            </div>
+            <span id="todayDate"></span>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card green">
+              <span>Total Donations</span>
+              <h2 id="totalDonations">₹0</h2>
+            </div>
+            <div class="stat-card red">
+              <span>Total Expenses</span>
+              <h2 id="totalExpenses">₹0</h2>
+            </div>
+            <div class="stat-card blue">
+              <span>Available Balance</span>
+              <h2 id="balance">₹0</h2>
+            </div>
+            <div class="stat-card purple">
+              <span>Total Donors</span>
+              <h2 id="totalDonors">0</h2>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="panel">
+              <div class="panel-heading">
+                <h3>Recent Donations</h3>
+                <button class="text-btn" data-go="donations">View All</button>
+              </div>
+              <div id="recentDonations"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <h3>Recent Expenses</h3>
+                <button class="text-btn" data-go="expenses">View All</button>
+              </div>
+              <div id="recentExpenses"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="donations" class="page">
+          <div class="panel">
+            <h3>Add New Donation</h3>
+            <form id="donationForm" class="form-grid">
+              <label>Donor Name
+                <input name="donor_name" required placeholder="Donor name">
+              </label>
+              <label>Date
+                <input name="donation_date" type="date" required>
+              </label>
+              <label>Amount (₹)
+                <input name="amount" type="number" min="0.01" step="0.01" required>
+              </label>
+              <label>Payment Mode
+                <select name="payment_mode">
+                  <option>UPI</option>
+                  <option>Cash</option>
+                  <option>Bank</option>
+                  <option>Cheque</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Transaction ID
+                <input name="transaction_ref" placeholder="Optional">
+              </label>
+              <label>Remarks
+                <input name="notes" placeholder="Optional">
+              </label>
+              <button class="btn primary">Save Donation</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Donation Register</h3>
+              <input id="donationSearch" class="search" placeholder="Search donor...">
+            </div>
+            <div id="donationTable"></div>
+          </div>
+        </section>
+
+        <section id="expenses" class="page">
+          <div class="panel">
+            <h3>Add New Expense</h3>
+            <form id="expenseForm" class="form-grid">
+              <label>Date
+                <input name="expense_date" type="date" required>
+              </label>
+              <label>Category
+                <select name="category">
+                  <option>Prasad</option>
+                  <option>Flowers</option>
+                  <option>Decoration</option>
+                  <option>Sound System</option>
+                  <option>Venue</option>
+                  <option>Transport</option>
+                  <option>Artist</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Description
+                <input name="description" required>
+              </label>
+              <label>Amount (₹)
+                <input name="amount" type="number" min="0.01" step="0.01" required>
+              </label>
+              <label>Payment Mode
+                <select name="payment_mode">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                  <option>Bank</option>
+                  <option>Cheque</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>Related Kirtan
+                <select name="kirtan_id" id="expenseKirtan">
+                  <option value="">Not linked</option>
+                </select>
+              </label>
+              <button class="btn primary">Save Expense</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Expense Register</h3>
+              <input id="expenseSearch" class="search" placeholder="Search expense...">
+            </div>
+            <div id="expenseTable"></div>
+          </div>
+        </section>
+
+        <section id="kirtans" class="page">
+          <div class="panel">
+            <h3>Add Monthly Kirtan</h3>
+            <form id="kirtanForm" class="form-grid">
+              <label>Event Name
+                <input name="title" value="Monthly Kirtan" required>
+              </label>
+              <label>Event Date
+                <input name="event_date" type="date" required>
+              </label>
+              <label>Description
+                <input name="description">
+              </label>
+              <button class="btn primary">Save Event</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Kirtan History</h3>
+            <div id="kirtanTable"></div>
+          </div>
+        </section>
+
+        <section id="donors" class="page">
+          <div class="panel">
+            <h3>Donor Contribution History</h3>
+            <div id="donorTable"></div>
+          </div>
+        </section>
+
+        <section id="reports" class="page">
+          <div class="panel">
+            <h3>Financial Reports</h3>
+            <div class="report-actions">
+              <button id="donationExport" class="btn primary">Export Donations CSV</button>
+              <button id="expenseExport" class="btn primary">Export Expenses CSV</button>
+            </div>
+            <div class="report-summary" id="reportSummary"></div>
+          </div>
+        </section>
+
+        <div id="toast" class="toast"></div>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
